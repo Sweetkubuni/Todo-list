@@ -1,0 +1,180 @@
+# To-Do List Application
+
+A simple yet elegant to-do list application built with wxWidgets, inspired by a classic notepad design.
+
+## Features
+
+- 📅 **Date Selection**: Choose month and day for each task
+- ✍️ **Task Entry**: Simple text input for task descriptions
+- 📋 **Scrollable List**: View all your tasks in a clean, organized list
+- ✓ **Task Completion**: Double-click tasks to mark them as complete
+- 🗑️ **Task Deletion**: Option to delete completed tasks
+- 🎨 **Notepad Aesthetic**: Warm, paper-like color scheme (#f2d1b6)
+
+## Prerequisites
+
+### Linux (Ubuntu/Debian)
+```bash
+sudo apt-get update
+sudo apt-get install build-essential cmake
+sudo apt-get install libwxgtk3.0-gtk3-dev
+```
+
+### Linux (Fedora/RHEL)
+```bash
+sudo dnf install gcc-c++ cmake
+sudo dnf install wxGTK-devel
+```
+
+### macOS
+```bash
+brew install wxwidgets cmake
+```
+
+### Windows
+1. Download wxWidgets from https://www.wxwidgets.org/downloads/
+2. Follow the Windows build instructions
+3. Install MinGW or Visual Studio
+
+## Building the Application
+
+### Method 1: Using CMake (Recommended)
+
+```bash
+# Create build directory
+mkdir build
+cd build
+
+# Configure and build
+cmake ..
+cmake --build .
+
+# Run the application
+./bin/TodoApp
+```
+
+### Method 2: Using Make
+
+```bash
+# Build
+make
+
+# Run
+./TodoApp
+
+# Or build and run in one command
+make run
+
+# Clean build files
+make clean
+```
+
+### Method 3: Direct Compilation
+
+```bash
+g++ `wx-config --cxxflags` -o TodoApp TodoApp.cpp `wx-config --libs` -std=c++11
+./TodoApp
+```
+
+## Usage
+
+1. **Select Date**: 
+   - Use the Month dropdown to select the month
+   - Use the Day dropdown to select the day
+   - Day options automatically adjust based on selected month
+
+2. **Add Task**:
+   - Type your task description in the text field
+   - Click "Add Task" or press Enter
+   - Task will appear in the list, sorted by date
+
+3. **Complete Task**:
+   - Double-click on any task in the list
+   - Task will be marked with a checkmark (✓)
+   - You'll be prompted to delete the completed task
+
+4. **View Tasks**:
+   - All tasks are displayed in a scrollable list
+   - Columns show: Status, Date, and Task description
+   - Completed tasks appear in gray
+
+## Code Structure
+
+The application consists of:
+- `TodoApp`: Main application class
+- `TodoFrame`: Main window with UI components
+- `Task`: Structure to store task data (description, date, completion status)
+
+### Key Components
+
+- **Month/Day Dropdowns**: Date selection controls
+- **Task Input**: Text field for entering task descriptions
+- **Add Button**: Adds task to the list
+- **Task List**: wxListCtrl displaying all tasks with columns
+
+## Customization
+
+### Change Colors
+
+In `TodoFrame::TodoFrame()`, modify:
+```cpp
+mainPanel->SetBackgroundColour(wxColour(242, 209, 182)); // Notepad color
+```
+
+### Change Window Size
+
+In `TodoFrame::TodoFrame()`:
+```cpp
+wxFrame(nullptr, wxID_ANY, "To-Do List", wxDefaultPosition, wxSize(800, 600))
+```
+
+### Enable Leap Year Support
+
+In `GetDaysInMonth()`, add leap year calculation:
+```cpp
+case 2: 
+    int year = wxDateTime::Now().GetYear();
+    return wxDateTime::IsLeapYear(year) ? 29 : 28;
+```
+
+## Future Enhancements
+
+Possible improvements:
+- [ ] Save/load tasks to file (JSON or XML)
+- [ ] Add year selection
+- [ ] Task priority levels
+- [ ] Task categories/tags
+- [ ] Due date reminders
+- [ ] Task search/filter
+- [ ] Dark mode toggle
+- [ ] Export to CSV/PDF
+
+## Troubleshooting
+
+### wxWidgets not found
+```bash
+# Check if wx-config is in PATH
+which wx-config
+
+# If not found, install wxWidgets
+# Ubuntu/Debian:
+sudo apt-get install libwxgtk3.0-gtk3-dev
+```
+
+### Compilation errors
+- Ensure C++11 or later is enabled
+- Check wxWidgets version (3.0 or higher recommended)
+- Verify all required wxWidgets components are installed
+
+### Runtime issues
+- If window doesn't appear, check display settings
+- On Linux, ensure X11 or Wayland is running
+- On macOS, run from Terminal to see error messages
+
+## License
+
+This is a demonstration application. Feel free to use and modify as needed.
+
+## Credits
+
+Design inspired by classic notepad interface with perforated edges and warm paper tones.
